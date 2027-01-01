@@ -1,5 +1,7 @@
 # MB1 Company Sales Analysis
 
+![Excel](https://img.shields.io/badge/Excel-217346?style=flat-square) ![Power Pivot](https://img.shields.io/badge/Power_Pivot-217346?style=flat-square) ![DAX](https://img.shields.io/badge/DAX-1F4E79?style=flat-square)
+
 Excel dashboard built on a Power Pivot star schema: sales, profit, order status, products and cities for 2023.
 
 ![Dashboard preview](images/dashboard.png)
@@ -48,3 +50,9 @@ Star schema with `Order_Details` as the fact table, linked to `Products`, `Order
 - Filled missing customer values, and standardised `City` and `Gender`.
 - Corrected the `Order_Date` and `Signup_Date` data types.
 - Added `Revenue`, `Discount_Amount`, `Net_Sales` and `Profit`, counted for delivered orders.
+
+---
+
+**Mohab Ahmed** · Junior Data Analyst | Data Analysis Instructor | PL-300
+
+[LinkedIn](https://www.linkedin.com/in/mohabhigazy) · [More projects](https://github.com/Mohab209)
