@@ -1,79 +1,58 @@
-# MB1_Company Analysis Dashboard
+# MB1 Company Sales Analysis
 
-## Overview
-This project is a comprehensive analysis of MB1_Company's sales data, designed to demonstrate advanced Excel data modeling, cleaning, and visualization skills. The goal was to simulate a real-world scenario where a Data Analyst is tasked with generating actionable insights from raw transactional data.
+![Excel](https://img.shields.io/badge/Excel-217346?style=flat-square) ![Power Pivot](https://img.shields.io/badge/Power_Pivot-217346?style=flat-square) ![DAX](https://img.shields.io/badge/DAX-1F4E79?style=flat-square)
 
----
+Excel dashboard built on a Power Pivot star schema: sales, profit, order status, products and cities for 2023.
 
-## Dataset
-The project uses five interconnected datasets:
+![Dashboard preview](images/dashboard.png)
 
-1. **Products** – Product details including `Product_ID`, `Product_Name`, `Category`, `Cost`, and `Price`.
-2. **Customers** – Customer demographics including `Customer_ID`, `Name`, `Gender`, `Age`, `City`, and `Signup_Date`.
-3. **Orders** – Orders data including `Order_ID`, `Customer_ID`, `Order_Date`, `Payment_Method`, and `Order_Status`.
-4. **Order_Details** – Order line items with `Order_ID`, `Product_ID`, `Quantity`, and `Discount`.
-5. **Calendar** – Date dimension for time-based analysis.
+## Headline numbers
 
-### Data Cleaning & Transformation
-- Fix negative product prices from `Products` table.
-- Replaced missing or null values in `Customers` (e.g., `Age` defaulted to 37, capitalized `City` names, standardized `Gender` values).
-- Fixed `Order_Date` and `Signup_Date` data types.
-- Added calculated columns in `Order_Details`:
-  - **Revenue** = IF(Order Delivered) × Price × Quantity
-  - **Discount_Amount** = Revenue × Discount
-  - **Net_Sales** = Revenue - Discount_Amount
-  - **Profit** = Net_Sales - (Cost × Quantity) for delivered orders
+| Metric | Value |
+| --- | --- |
+| Net sales | $629.6M |
+| Total profit | $86.6M |
+| Delivered / cancelled / returned | 74.5% / 15.2% / 10.3% |
 
----
+## Key insights
 
-## Data Model
-- Star schema with `Order_Details` as the fact table.
-- Relationships:
-  - `Order_Details[Order_ID]` → `Orders[Order_ID]`
-  - `Order_Details[Product_ID]` → `Products[Product_ID]`
-  - `Orders[Customer_ID]` → `Customers[Customer_ID]`
-  - `Orders[Order_Date]` → `Calendar[Date]`
+- Electronics brings 64% of profit.
+- Alexandria ($30M) and Cairo ($28M) are the top cities by profit.
+- Monthly sales stay between $46M and $58M, peaking in August.
 
----
+## Tools
 
-## Dashboard Overview
-- **KPIs**: Delivered Orders Rate, Cancelled Orders Rate, Returned Orders Rate, Net Sales, Total Profit.
-- **Visualizations**:
-  - **Line Chart**: Monthly Sales Trend for 2023
-  - **Pie Chart**: Profit by Category
-  - **Bar Chart**: Top 10 Products by Profit
-  - **Bar Chart**: Cities Performance
-- **Slicers**: Date, City, Category for interactive filtering.
+Excel · Power Query · Power Pivot · DAX · Pivot Tables · Slicers
 
----
+## Repository structure
 
-## Key Insights
-- Electronics category is the most profitable.
-- Higher discount rates correlate with lower profit.
-- Top 10 products contribute significantly to overall profit.
-- Alexandria and Cairo generate the highest profit among cities.
-- Delivered orders constitute ~74.5% of total orders.
+```text
+├── data/raw/Customers.xlsx
+├── data/raw/Orders.xlsx
+├── data/raw/Order_Details.xlsx
+├── data/raw/Products.xlsx
+├── dashboard/MB1_Company.xlsx
+├── images/dashboard.png
+└── README.md
+```
+
+## How to open
+
+Download the workbook and open it in Microsoft Excel (desktop). Slicers and the data model do not work fully in the web preview.
+
+## Data model
+
+Star schema with `Order_Details` as the fact table, linked to `Products`, `Orders`, `Customers` (through `Orders`) and a `Calendar` date table.
+
+## Cleaning steps
+
+- Fixed negative product prices.
+- Filled missing customer values, and standardised `City` and `Gender`.
+- Corrected the `Order_Date` and `Signup_Date` data types.
+- Added `Revenue`, `Discount_Amount`, `Net_Sales` and `Profit`, counted for delivered orders.
 
 ---
 
-## Tools & Skills Used
-- Microsoft Excel (Power Pivot, PivotTables, Slicers)
-- Data Cleaning & Transformation
-- DAX Calculated Columns
-- Interactive Dashboard Design
-- Data Modeling (Star Schema)
-- Analytical Reasoning & Insights Extraction
+**Mohab Ahmed** · Junior Data Analyst | Data Analysis Instructor | PL-300
 
----
-
-## Project Purpose
-This project demonstrates the ability to:
-- Clean and transform raw data
-- Build a relational data model
-- Calculate metrics using DAX
-- Design professional, interactive dashboards
-- Extract actionable business insights
-
----
-## Dashboard Preview
-![Dashboard](MB1_Company_Dashboard.png)
+[LinkedIn](https://www.linkedin.com/in/mohabhigazy) · [More projects](https://github.com/Mohab209)
